@@ -1,0 +1,590 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.1.1 (Python 3.13.0 on win32)" generated="2026-03-02T16:00:42.995559" rpa="false" schemaversion="5">
+<suite id="s1" name="Remove News Tests" source="c:\Users\icefe\OneDrive - Maejo university\Desktop\ProjectTestSenior\10_Choice_RemoveNews\Resource\remove_news_tests.robot">
+<test id="s1-t1" name="Choice Remove News Workflow" line="8">
+<kw name="Open Excel Document" owner="ExcelLibrary">
+<arg>${ExcelData}</arg>
+<arg>Sheet1</arg>
+<doc>Opens xlsx document file.</doc>
+<status status="PASS" start="2026-03-02T16:00:44.146463" elapsed="0.014788"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T16:00:44.162676" level="INFO">${allow} = y</msg>
+<var>${allow}</var>
+<arg>${i}</arg>
+<arg>1</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T16:00:44.162347" elapsed="0.003921"/>
+</kw>
+<if>
+<branch type="IF" condition="'${allow}' == 'y'">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:00:44.167487" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:8082/ProjectWeb/HomeOfficer'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWER}</arg>
+<arg>options=add_argument("--no-sandbox"); add_argument("--disable-dev-shm-usage"); add_experimental_option('detach', True)</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-02T16:00:44.167135" elapsed="5.333876"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-03-02T16:00:49.503048" elapsed="0.112667"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>0.7s</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-02T16:00:49.616358" elapsed="0.003106"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T16:00:49.627233" level="INFO">${email} = nuzaza111@gmail.com</msg>
+<var>${email}</var>
+<arg>${i}</arg>
+<arg>3</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T16:00:49.620199" elapsed="0.019569"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T16:00:49.640764" level="INFO">${pass_val} = ice1234567891011</msg>
+<var>${pass_val}</var>
+<arg>${i}</arg>
+<arg>4</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T16:00:49.640246" elapsed="0.000764"/>
+</kw>
+<kw name="Login And Navigate To News List" owner="remove_news_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:00:49.643012" level="INFO">Typing text 'nuzaza111@gmail.com' into text field '//input[@id='email']'.</msg>
+<arg>${locEmail}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T16:00:49.642171" elapsed="2.394088"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:00:52.036882" level="INFO">Typing password into text field '//input[@id='password']'.</msg>
+<msg time="2026-03-02T16:00:53.489890" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${locPass}</arg>
+<arg>${pass_val}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T16:00:52.036588" elapsed="2.214026"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:00:54.251227" level="INFO">Clicking button '//button[contains(text(),'เข้าสู่ระบบ')]'.</msg>
+<arg>${locLoginBtn}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T16:00:54.250925" elapsed="4.682490"/>
+</kw>
+<kw name="Click Link" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:00:58.934051" level="INFO">Clicking link '//a[@href="ListNews"]'.</msg>
+<arg>${a_news}</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T16:00:58.933759" elapsed="2.659333"/>
+</kw>
+<arg>${email}</arg>
+<arg>${pass_val}</arg>
+<status status="PASS" start="2026-03-02T16:00:49.641431" elapsed="11.952014"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T16:01:01.594122" level="INFO">${NewsId} = 20</msg>
+<var>${NewsId}</var>
+<arg>${i}</arg>
+<arg>5</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T16:01:01.593692" elapsed="0.000695"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T16:01:01.595644" level="INFO">${ActionFromExcel} = DISMISS</msg>
+<var>${ActionFromExcel}</var>
+<arg>${i}</arg>
+<arg>6</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T16:01:01.594825" elapsed="0.000982"/>
+</kw>
+<kw name="Handle News Deletion Alert" owner="remove_news_keywords">
+<kw name="Click Link" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:01:01.599491" level="INFO">Clicking link '//a[@href="ViewNews?newsID=20"]'.</msg>
+<arg>//a[@href="ViewNews?newsID=${NewsId}"]</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T16:01:01.598006" elapsed="3.171242"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:01:04.771027" level="INFO">Executing JavaScript:
+window.scrollTo(0, document.body.scrollHeight)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, document.body.scrollHeight)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-03-02T16:01:04.770209" elapsed="0.717412"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${a_newsDelete}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-02T16:01:05.488010" elapsed="1.430321"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:01:06.918897" level="INFO">Clicking element '//a[contains(text(),'ลบ')]'.</msg>
+<arg>${a_newsDelete}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T16:01:06.918617" elapsed="1.518694"/>
+</kw>
+<if>
+<branch type="IF" condition="'${ActionFromExcel}' == 'ACCEPT'">
+<kw name="Handle Alert" owner="SeleniumLibrary">
+<arg>action=ACCEPT</arg>
+<doc>Handles the current alert and returns its message.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:08.438099" elapsed="0.000256"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:08.438579" elapsed="0.000119"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<var>${has_title}</var>
+<arg>Title Should Be</arg>
+<arg>${ListNewsTitle}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:08.438901" elapsed="0.000115"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<var>${is_deleted}</var>
+<arg>Page Should Not Contain</arg>
+<arg>ID: ${NewsId}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:08.439153" elapsed="0.000139"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_title} and ${is_deleted}">
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>8</arg>
+<arg>Pass</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:08.439656" elapsed="0.000100"/>
+</kw>
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>9</arg>
+<arg>กดยืนยันสำเร็จ: ข่าวไอดี ${NewsId} ถูกลบแล้ว</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:08.439908" elapsed="0.000100"/>
+</kw>
+<status status="NOT RUN" start="2026-03-02T16:01:08.439468" elapsed="0.000941"/>
+</branch>
+<branch type="ELSE">
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>8</arg>
+<arg>Fail</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:08.440780" elapsed="0.000093"/>
+</kw>
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>9</arg>
+<arg>พบปัญหา: ระบบไม่เปลี่ยนหน้า หรือข่าว ${NewsId} ยังค้างอยู่</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:08.441058" elapsed="0.000166"/>
+</kw>
+<status status="NOT RUN" start="2026-03-02T16:01:08.440582" elapsed="0.001533"/>
+</branch>
+<status status="NOT RUN" start="2026-03-02T16:01:08.439441" elapsed="0.002925"/>
+</if>
+<status status="NOT RUN" start="2026-03-02T16:01:08.437586" elapsed="0.004860"/>
+</branch>
+<branch type="ELSE IF" condition="'${ActionFromExcel}' == 'DISMISS'">
+<kw name="Handle Alert" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:01:08.443593" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<arg>action=DISMISS</arg>
+<doc>Handles the current alert and returns its message.</doc>
+<status status="PASS" start="2026-03-02T16:01:08.443265" elapsed="2.114215"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-03-02T16:01:12.558493" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-03-02T16:01:10.557729" elapsed="2.001244"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:01:13.273753" level="INFO">Current page contains element '//a[contains(text(),'ลบ')]'.</msg>
+<arg>${a_newsDelete}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-03-02T16:01:12.561994" elapsed="0.712002"/>
+</kw>
+<msg time="2026-03-02T16:01:13.274170" level="INFO">${has_btnDelete} = True</msg>
+<var>${has_btnDelete}</var>
+<arg>Page Should Contain Element</arg>
+<arg>${a_newsDelete}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T16:01:12.559507" elapsed="0.714740"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_btnDelete}">
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>8</arg>
+<arg>Pass</arg>
+<doc>Writes value to the cell.</doc>
+<status status="PASS" start="2026-03-02T16:01:13.274721" elapsed="0.000493"/>
+</kw>
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>9</arg>
+<arg>กดยกเลิกสำเร็จ: ข่าวไอดี ${NewsId} ยังอยู่</arg>
+<doc>Writes value to the cell.</doc>
+<status status="PASS" start="2026-03-02T16:01:13.275628" elapsed="0.000748"/>
+</kw>
+<status status="PASS" start="2026-03-02T16:01:13.274383" elapsed="0.002194"/>
+</branch>
+<branch type="ELSE">
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>8</arg>
+<arg>Fail</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:13.277000" elapsed="0.000142"/>
+</kw>
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>9</arg>
+<arg>กดยกเลิกสำเร็จแต่หน้าเว็บเปลี่ยนไป</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:13.277360" elapsed="0.000103"/>
+</kw>
+<status status="NOT RUN" start="2026-03-02T16:01:13.276745" elapsed="0.000813"/>
+</branch>
+<status status="PASS" start="2026-03-02T16:01:13.274361" elapsed="0.003282"/>
+</if>
+<status status="PASS" start="2026-03-02T16:01:08.442725" elapsed="4.834954"/>
+</branch>
+<status status="PASS" start="2026-03-02T16:01:08.437556" elapsed="4.840214"/>
+</if>
+<arg>${i}</arg>
+<arg>${NewsId}</arg>
+<arg>${ActionFromExcel}</arg>
+<status status="PASS" start="2026-03-02T16:01:01.596716" elapsed="11.681136"/>
+</kw>
+<kw name="Save Excel Document" owner="ExcelLibrary">
+<arg>${ExcelData}</arg>
+<doc>Saves the current document to disk.</doc>
+<status status="PASS" start="2026-03-02T16:01:13.278025" elapsed="0.044188"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-02T16:01:13.322736" elapsed="3.330010"/>
+</kw>
+<status status="PASS" start="2026-03-02T16:00:44.166644" elapsed="32.486628"/>
+</branch>
+<status status="PASS" start="2026-03-02T16:00:44.166595" elapsed="32.486879"/>
+</if>
+<var name="${i}">2</var>
+<status status="PASS" start="2026-03-02T16:00:44.162095" elapsed="32.491446"/>
+</iter>
+<iter>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T16:01:16.654834" level="INFO">${allow} = y</msg>
+<var>${allow}</var>
+<arg>${i}</arg>
+<arg>1</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T16:01:16.654338" elapsed="0.000722"/>
+</kw>
+<if>
+<branch type="IF" condition="'${allow}' == 'y'">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:01:16.658012" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:8082/ProjectWeb/HomeOfficer'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWER}</arg>
+<arg>options=add_argument("--no-sandbox"); add_argument("--disable-dev-shm-usage"); add_experimental_option('detach', True)</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-02T16:01:16.657209" elapsed="4.539186"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-03-02T16:01:21.197559" elapsed="0.757410"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>0.7s</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-02T16:01:21.955593" elapsed="0.000452"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T16:01:21.956632" level="INFO">${email} = nuzaza111@gmail.com</msg>
+<var>${email}</var>
+<arg>${i}</arg>
+<arg>3</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T16:01:21.956274" elapsed="0.000512"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T16:01:21.957193" level="INFO">${pass_val} = ice1234567891011</msg>
+<var>${pass_val}</var>
+<arg>${i}</arg>
+<arg>4</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T16:01:21.956947" elapsed="0.000347"/>
+</kw>
+<kw name="Login And Navigate To News List" owner="remove_news_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:01:21.958067" level="INFO">Typing text 'nuzaza111@gmail.com' into text field '//input[@id='email']'.</msg>
+<arg>${locEmail}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T16:01:21.957829" elapsed="2.341536"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:01:24.299976" level="INFO">Typing password into text field '//input[@id='password']'.</msg>
+<msg time="2026-03-02T16:01:25.757898" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${locPass}</arg>
+<arg>${pass_val}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T16:01:24.299657" elapsed="2.215512"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:01:26.515734" level="INFO">Clicking button '//button[contains(text(),'เข้าสู่ระบบ')]'.</msg>
+<arg>${locLoginBtn}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T16:01:26.515437" elapsed="4.567091"/>
+</kw>
+<kw name="Click Link" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:01:31.083395" level="INFO">Clicking link '//a[@href="ListNews"]'.</msg>
+<arg>${a_news}</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T16:01:31.083041" elapsed="2.655404"/>
+</kw>
+<arg>${email}</arg>
+<arg>${pass_val}</arg>
+<status status="PASS" start="2026-03-02T16:01:21.957498" elapsed="11.781237"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T16:01:33.739260" level="INFO">${NewsId} = 20</msg>
+<var>${NewsId}</var>
+<arg>${i}</arg>
+<arg>5</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T16:01:33.738949" elapsed="0.000422"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T16:01:33.739814" level="INFO">${ActionFromExcel} = ACCEPT</msg>
+<var>${ActionFromExcel}</var>
+<arg>${i}</arg>
+<arg>6</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T16:01:33.739519" elapsed="0.000442"/>
+</kw>
+<kw name="Handle News Deletion Alert" owner="remove_news_keywords">
+<kw name="Click Link" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:01:33.741470" level="INFO">Clicking link '//a[@href="ViewNews?newsID=20"]'.</msg>
+<arg>//a[@href="ViewNews?newsID=${NewsId}"]</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T16:01:33.741072" elapsed="3.181763"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:01:36.923579" level="INFO">Executing JavaScript:
+window.scrollTo(0, document.body.scrollHeight)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, document.body.scrollHeight)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-03-02T16:01:36.923155" elapsed="0.709281"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${a_newsDelete}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-02T16:01:37.632704" elapsed="1.418953"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:01:39.052698" level="INFO">Clicking element '//a[contains(text(),'ลบ')]'.</msg>
+<arg>${a_newsDelete}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T16:01:39.052167" elapsed="1.481386"/>
+</kw>
+<if>
+<branch type="IF" condition="'${ActionFromExcel}' == 'ACCEPT'">
+<kw name="Handle Alert" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:01:40.534740" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<arg>action=ACCEPT</arg>
+<doc>Handles the current alert and returns its message.</doc>
+<status status="PASS" start="2026-03-02T16:01:40.534344" elapsed="2.109261"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-03-02T16:01:44.645320" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-03-02T16:01:42.644064" elapsed="2.002930"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:01:45.363808" level="INFO">Page title is 'ข้อมูลข่าวสารภายในหอพัก'.</msg>
+<arg>${ListNewsTitle}</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2026-03-02T16:01:44.648675" elapsed="0.715346"/>
+</kw>
+<msg time="2026-03-02T16:01:45.364179" level="INFO">${has_title} = True</msg>
+<var>${has_title}</var>
+<arg>Title Should Be</arg>
+<arg>${ListNewsTitle}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T16:01:44.647941" elapsed="0.716312"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Not Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T16:01:47.489140" level="INFO">Current page does not contain text 'ID: 20'.</msg>
+<arg>ID: ${NewsId}</arg>
+<doc>Verifies the current page does not contain ``text``.</doc>
+<status status="PASS" start="2026-03-02T16:01:45.364729" elapsed="2.124596"/>
+</kw>
+<msg time="2026-03-02T16:01:47.489508" level="INFO">${is_deleted} = True</msg>
+<var>${is_deleted}</var>
+<arg>Page Should Not Contain</arg>
+<arg>ID: ${NewsId}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T16:01:45.364421" elapsed="2.125291"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_title} and ${is_deleted}">
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>8</arg>
+<arg>Pass</arg>
+<doc>Writes value to the cell.</doc>
+<status status="PASS" start="2026-03-02T16:01:47.490719" elapsed="0.000601"/>
+</kw>
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>9</arg>
+<arg>กดยืนยันสำเร็จ: ข่าวไอดี ${NewsId} ถูกลบแล้ว</arg>
+<doc>Writes value to the cell.</doc>
+<status status="PASS" start="2026-03-02T16:01:47.491509" elapsed="0.000239"/>
+</kw>
+<status status="PASS" start="2026-03-02T16:01:47.490061" elapsed="0.001785"/>
+</branch>
+<branch type="ELSE">
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>8</arg>
+<arg>Fail</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:47.492061" elapsed="0.000079"/>
+</kw>
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>9</arg>
+<arg>พบปัญหา: ระบบไม่เปลี่ยนหน้า หรือข่าว ${NewsId} ยังค้างอยู่</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:47.492270" elapsed="0.000078"/>
+</kw>
+<status status="NOT RUN" start="2026-03-02T16:01:47.491932" elapsed="0.000499"/>
+</branch>
+<status status="PASS" start="2026-03-02T16:01:47.490018" elapsed="0.002484"/>
+</if>
+<status status="PASS" start="2026-03-02T16:01:40.534003" elapsed="6.958528"/>
+</branch>
+<branch type="ELSE IF" condition="'${ActionFromExcel}' == 'DISMISS'">
+<kw name="Handle Alert" owner="SeleniumLibrary">
+<arg>action=DISMISS</arg>
+<doc>Handles the current alert and returns its message.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:47.492732" elapsed="0.000069"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:47.492921" elapsed="0.000068"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<var>${has_btnDelete}</var>
+<arg>Page Should Contain Element</arg>
+<arg>${a_newsDelete}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:47.493115" elapsed="0.000078"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_btnDelete}">
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>8</arg>
+<arg>Pass</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:47.493428" elapsed="0.000077"/>
+</kw>
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>9</arg>
+<arg>กดยกเลิกสำเร็จ: ข่าวไอดี ${NewsId} ยังอยู่</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:47.493640" elapsed="0.000077"/>
+</kw>
+<status status="NOT RUN" start="2026-03-02T16:01:47.493303" elapsed="0.000496"/>
+</branch>
+<branch type="ELSE">
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>8</arg>
+<arg>Fail</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:47.493989" elapsed="0.000077"/>
+</kw>
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>9</arg>
+<arg>กดยกเลิกสำเร็จแต่หน้าเว็บเปลี่ยนไป</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T16:01:47.494196" elapsed="0.000078"/>
+</kw>
+<status status="NOT RUN" start="2026-03-02T16:01:47.493873" elapsed="0.000540"/>
+</branch>
+<status status="NOT RUN" start="2026-03-02T16:01:47.493287" elapsed="0.001202"/>
+</if>
+<status status="NOT RUN" start="2026-03-02T16:01:47.492603" elapsed="0.001912"/>
+</branch>
+<status status="PASS" start="2026-03-02T16:01:40.533955" elapsed="6.960630"/>
+</if>
+<arg>${i}</arg>
+<arg>${NewsId}</arg>
+<arg>${ActionFromExcel}</arg>
+<status status="PASS" start="2026-03-02T16:01:33.740518" elapsed="13.754122"/>
+</kw>
+<kw name="Save Excel Document" owner="ExcelLibrary">
+<arg>${ExcelData}</arg>
+<doc>Saves the current document to disk.</doc>
+<status status="PASS" start="2026-03-02T16:01:47.494778" elapsed="0.036042"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-02T16:01:47.532788" elapsed="3.242269"/>
+</kw>
+<status status="PASS" start="2026-03-02T16:01:16.655345" elapsed="34.120070"/>
+</branch>
+<status status="PASS" start="2026-03-02T16:01:16.655305" elapsed="34.120340"/>
+</if>
+<var name="${i}">3</var>
+<status status="PASS" start="2026-03-02T16:01:16.654005" elapsed="34.121697"/>
+</iter>
+<var>${i}</var>
+<value>2</value>
+<value>${rows_count}+1</value>
+<status status="PASS" start="2026-03-02T16:00:44.161622" elapsed="66.614259"/>
+</for>
+<kw name="Close All Excel Documents" owner="ExcelLibrary">
+<doc>Closes all opened documents.</doc>
+<status status="PASS" start="2026-03-02T16:01:50.776441" elapsed="0.000321"/>
+</kw>
+<status status="PASS" start="2026-03-02T16:00:44.144975" elapsed="66.632280"/>
+</test>
+<status status="PASS" start="2026-03-02T16:00:43.031017" elapsed="67.747365"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="1" fail="0" skip="0" id="s1" name="Remove News Tests">Remove News Tests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

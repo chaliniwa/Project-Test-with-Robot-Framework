@@ -1,0 +1,2266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.1.1 (Python 3.13.0 on win32)" generated="2026-03-02T01:54:07.263936" rpa="false" schemaversion="5">
+<suite id="s1" name="Assign Student Tests" source="c:\Users\icefe\OneDrive - Maejo university\Desktop\ProjectTestSenior\07_AssignStudentToRoom\Point1\Resource\assign_student_tests.robot">
+<test id="s1-t1" name="Assign Student To Room Workflow" line="8">
+<kw name="Open Excel Document" owner="ExcelLibrary">
+<arg>${ExcelData}</arg>
+<arg>Sheet1</arg>
+<doc>Opens xlsx document file.</doc>
+<status status="PASS" start="2026-03-02T01:54:08.006394" elapsed="0.039262"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:54:08.048065" level="INFO">${allow} = y</msg>
+<var>${allow}</var>
+<arg>${row_idx}</arg>
+<arg>1</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:54:08.047584" elapsed="0.005782"/>
+</kw>
+<if>
+<branch type="IF" condition="'${allow}' == 'y'">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:08.055555" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:8082/ProjectWeb/HomeOfficer'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWER}</arg>
+<arg>options=add_argument("--no-sandbox"); add_argument("--disable-dev-shm-usage"); add_experimental_option('detach', True)</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-02T01:54:08.054634" elapsed="2.996189"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-03-02T01:54:11.051538" elapsed="0.061852"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>0.3s</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-02T01:54:11.114093" elapsed="0.001139"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:54:11.117269" level="INFO">${email} = nuzaza2@gmail.com</msg>
+<var>${email}</var>
+<arg>${row_idx}</arg>
+<arg>3</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:54:11.115949" elapsed="0.001823"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:54:11.119650" level="INFO">${pass} = mju@03082001</msg>
+<var>${pass}</var>
+<arg>${row_idx}</arg>
+<arg>4</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:54:11.118318" elapsed="0.001720"/>
+</kw>
+<kw name="Login And Navigate To Add Student Page" owner="assign_student_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:11.122148" level="INFO">Typing text 'nuzaza2@gmail.com' into text field '//input[@id='email']'.</msg>
+<arg>${locEmail}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:54:11.121420" elapsed="1.053540"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:12.175705" level="INFO">Typing password into text field '//input[@id='password']'.</msg>
+<msg time="2026-03-02T01:54:12.809233" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${locPass}</arg>
+<arg>${pass}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:54:12.175313" elapsed="0.982959"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:13.158793" level="INFO">Clicking button '//button[contains(text(),'เข้าสู่ระบบ')]'.</msg>
+<arg>${locLoginBtn}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:54:13.158536" elapsed="2.255306"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:15.414706" level="INFO">Clicking element '//a[@href="ViewDetailDormOfficer?dormId=2"]'.</msg>
+<arg>${a_doom}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:54:15.414271" elapsed="1.438480"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:16.853494" level="INFO">Clicking button '//button[contains(text(),'เพิ่มข้อมูลนักศึกษาเข้าหอพัก')]'.</msg>
+<arg>${btn_AddStu}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:54:16.853212" elapsed="2.008002"/>
+</kw>
+<arg>${email}</arg>
+<arg>${pass}</arg>
+<status status="PASS" start="2026-03-02T01:54:11.120596" elapsed="7.740878"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:54:18.862043" level="INFO">${searchRoom} = 204</msg>
+<var>${searchRoom}</var>
+<arg>${row_idx}</arg>
+<arg>5</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:54:18.861696" elapsed="0.000465"/>
+</kw>
+<kw name="Select Room From Table" owner="assign_student_keywords">
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:19.183188" level="INFO">${room_count} = 116</msg>
+<var>${room_count}</var>
+<arg>${tableRoom}//tbody/tr</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:54:18.863357" elapsed="0.320008"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:21.815557" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-4.png"&gt;&lt;img src="selenium-screenshot-4.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:54:21.816095" level="FAIL">Table '//table[@class='table table-hover table-bordered']' row 1 did not contain text '204'.</msg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:54:19.184318" elapsed="2.634672">Table '//table[@class='table table-hover table-bordered']' row 1 did not contain text '204'.</status>
+</kw>
+<msg time="2026-03-02T01:54:21.819307" level="INFO">${found} = False</msg>
+<var>${found}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:54:19.184056" elapsed="2.635340"/>
+</kw>
+<if>
+<branch type="IF" condition="${found}">
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${tableRoom}//tbody/tr[${room_row}]/td[4]/form[1]/button[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:54:21.819788" elapsed="0.000086"/>
+</kw>
+<return>
+<value>${TRUE}</value>
+<status status="NOT RUN" start="2026-03-02T01:54:21.819988" elapsed="0.000080"/>
+</return>
+<status status="NOT RUN" start="2026-03-02T01:54:21.819549" elapsed="0.000612"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:54:21.819521" elapsed="0.000875"/>
+</if>
+<var name="${room_row}">1</var>
+<status status="PASS" start="2026-03-02T01:54:19.183864" elapsed="2.636585"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:23.764018" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-5.png"&gt;&lt;img src="selenium-screenshot-5.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:54:23.764558" level="FAIL">Table '//table[@class='table table-hover table-bordered']' row 2 did not contain text '204'.</msg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:54:21.821446" elapsed="1.944608">Table '//table[@class='table table-hover table-bordered']' row 2 did not contain text '204'.</status>
+</kw>
+<msg time="2026-03-02T01:54:23.766650" level="INFO">${found} = False</msg>
+<var>${found}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:54:21.821034" elapsed="1.945789"/>
+</kw>
+<if>
+<branch type="IF" condition="${found}">
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${tableRoom}//tbody/tr[${room_row}]/td[4]/form[1]/button[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:54:23.767590" elapsed="0.000147"/>
+</kw>
+<return>
+<value>${TRUE}</value>
+<status status="NOT RUN" start="2026-03-02T01:54:23.767941" elapsed="0.000123"/>
+</return>
+<status status="NOT RUN" start="2026-03-02T01:54:23.767152" elapsed="0.001073"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:54:23.767080" elapsed="0.001256"/>
+</if>
+<var name="${room_row}">2</var>
+<status status="PASS" start="2026-03-02T01:54:21.820758" elapsed="1.947611"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:25.757087" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-6.png"&gt;&lt;img src="selenium-screenshot-6.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:54:25.757858" level="FAIL">Table '//table[@class='table table-hover table-bordered']' row 3 did not contain text '204'.</msg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:54:23.768979" elapsed="1.992003">Table '//table[@class='table table-hover table-bordered']' row 3 did not contain text '204'.</status>
+</kw>
+<msg time="2026-03-02T01:54:25.761487" level="INFO">${found} = False</msg>
+<var>${found}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:54:23.768755" elapsed="1.992892"/>
+</kw>
+<if>
+<branch type="IF" condition="${found}">
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${tableRoom}//tbody/tr[${room_row}]/td[4]/form[1]/button[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:54:25.762313" elapsed="0.000205"/>
+</kw>
+<return>
+<value>${TRUE}</value>
+<status status="NOT RUN" start="2026-03-02T01:54:25.762857" elapsed="0.000245"/>
+</return>
+<status status="NOT RUN" start="2026-03-02T01:54:25.761928" elapsed="0.001511"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:54:25.761863" elapsed="0.002061"/>
+</if>
+<var name="${room_row}">3</var>
+<status status="PASS" start="2026-03-02T01:54:23.768588" elapsed="1.995503"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="PASS" start="2026-03-02T01:54:25.768506" elapsed="1.296896"/>
+</kw>
+<msg time="2026-03-02T01:54:27.065629" level="INFO">${found} = True</msg>
+<var>${found}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:54:25.768050" elapsed="1.297669"/>
+</kw>
+<if>
+<branch type="IF" condition="${found}">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:27.066340" level="INFO">Clicking button '//table[@class='table table-hover table-bordered']//tbody/tr[4]/td[4]/form[1]/button[1]'.</msg>
+<arg>${tableRoom}//tbody/tr[${room_row}]/td[4]/form[1]/button[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:54:27.066093" elapsed="2.727472"/>
+</kw>
+<return>
+<value>${TRUE}</value>
+<status status="PASS" start="2026-03-02T01:54:29.794106" elapsed="0.000345"/>
+</return>
+<status status="PASS" start="2026-03-02T01:54:27.065860" elapsed="2.728858"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:54:27.065839" elapsed="2.729072"/>
+</if>
+<var name="${room_row}">4</var>
+<status status="PASS" start="2026-03-02T01:54:25.767186" elapsed="4.027799"/>
+</iter>
+<var>${room_row}</var>
+<value>1</value>
+<value>${room_count}+1</value>
+<status status="PASS" start="2026-03-02T01:54:19.183515" elapsed="10.611651"/>
+</for>
+<return>
+<value>${FALSE}</value>
+<status status="NOT RUN" start="2026-03-02T01:54:29.795441" elapsed="0.000144"/>
+</return>
+<arg>${searchRoom}</arg>
+<status status="PASS" start="2026-03-02T01:54:18.862616" elapsed="10.933333"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:54:29.797571" level="INFO">${stuId_raw} = 151</msg>
+<var>${stuId_raw}</var>
+<arg>${row_idx}</arg>
+<arg>6</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:54:29.796393" elapsed="0.001613"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2026-03-02T01:54:29.799091" level="INFO">${stuId_str} = 151</msg>
+<var>${stuId_str}</var>
+<arg>${stuId_raw}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2026-03-02T01:54:29.798339" elapsed="0.000927"/>
+</kw>
+<kw name="Select Multiple Students By ID" owner="assign_student_keywords">
+<kw name="Split String" owner="String">
+<msg time="2026-03-02T01:54:29.800736" level="INFO">@{stuIds} = [ 151 ]</msg>
+<var>@{stuIds}</var>
+<arg>${stuId_str}</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<status status="PASS" start="2026-03-02T01:54:29.800451" elapsed="0.000418"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:30.130877" level="INFO">${stu_count} = 4</msg>
+<var>${stu_count}</var>
+<arg>${tableStu}//tbody/tr</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:54:29.801640" elapsed="0.329453"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:33.290639" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-7.png"&gt;&lt;img src="selenium-screenshot-7.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:54:33.291966" level="FAIL">Table '//table[@id='t1']' row 1 did not contain text '151'.</msg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:54:30.131981" elapsed="3.161498">Table '//table[@id='t1']' row 1 did not contain text '151'.</status>
+</kw>
+<msg time="2026-03-02T01:54:33.293919" level="INFO">${found_stu} = False</msg>
+<var>${found_stu}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:54:30.131768" elapsed="3.162323"/>
+</kw>
+<if>
+<branch type="IF" condition="${found_stu}">
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<arg>${tableStu}//tbody/tr[${stu_row}]/td[1]/input[@value="${id}"]</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:54:33.294810" elapsed="0.000132"/>
+</kw>
+<break>
+<status status="NOT RUN" start="2026-03-02T01:54:33.295320" elapsed="0.000403"/>
+</break>
+<status status="NOT RUN" start="2026-03-02T01:54:33.294372" elapsed="0.001533"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:54:33.294306" elapsed="0.001722"/>
+</if>
+<var name="${stu_row}">1</var>
+<status status="PASS" start="2026-03-02T01:54:30.131603" elapsed="3.164462"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:35.242600" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-8.png"&gt;&lt;img src="selenium-screenshot-8.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:54:35.242911" level="FAIL">Table '//table[@id='t1']' row 2 did not contain text '151'.</msg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:54:33.296827" elapsed="1.948713">Table '//table[@id='t1']' row 2 did not contain text '151'.</status>
+</kw>
+<msg time="2026-03-02T01:54:35.246042" level="INFO">${found_stu} = False</msg>
+<var>${found_stu}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:54:33.296556" elapsed="1.949635"/>
+</kw>
+<if>
+<branch type="IF" condition="${found_stu}">
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<arg>${tableStu}//tbody/tr[${stu_row}]/td[1]/input[@value="${id}"]</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:54:35.246950" elapsed="0.000356"/>
+</kw>
+<break>
+<status status="NOT RUN" start="2026-03-02T01:54:35.247917" elapsed="0.000329"/>
+</break>
+<status status="NOT RUN" start="2026-03-02T01:54:35.246429" elapsed="0.002098"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:54:35.246393" elapsed="0.002472"/>
+</if>
+<var name="${stu_row}">2</var>
+<status status="PASS" start="2026-03-02T01:54:33.296335" elapsed="1.952580"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:37.164595" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-9.png"&gt;&lt;img src="selenium-screenshot-9.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:54:37.164819" level="FAIL">Table '//table[@id='t1']' row 3 did not contain text '151'.</msg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:54:35.249977" elapsed="1.915764">Table '//table[@id='t1']' row 3 did not contain text '151'.</status>
+</kw>
+<msg time="2026-03-02T01:54:37.166046" level="INFO">${found_stu} = False</msg>
+<var>${found_stu}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:54:35.249735" elapsed="1.916553"/>
+</kw>
+<if>
+<branch type="IF" condition="${found_stu}">
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<arg>${tableStu}//tbody/tr[${stu_row}]/td[1]/input[@value="${id}"]</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:54:37.166938" elapsed="0.000087"/>
+</kw>
+<break>
+<status status="NOT RUN" start="2026-03-02T01:54:37.167141" elapsed="0.000068"/>
+</break>
+<status status="NOT RUN" start="2026-03-02T01:54:37.166576" elapsed="0.000711"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:54:37.166542" elapsed="0.000842"/>
+</if>
+<var name="${stu_row}">3</var>
+<status status="PASS" start="2026-03-02T01:54:35.249357" elapsed="1.918059"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="PASS" start="2026-03-02T01:54:37.168200" elapsed="1.303457"/>
+</kw>
+<msg time="2026-03-02T01:54:38.471931" level="INFO">${found_stu} = True</msg>
+<var>${found_stu}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:54:37.167964" elapsed="1.304071"/>
+</kw>
+<if>
+<branch type="IF" condition="${found_stu}">
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:38.472756" level="INFO">Selecting checkbox '//table[@id='t1']//tbody/tr[4]/td[1]/input[@value="151"]'.</msg>
+<arg>${tableStu}//tbody/tr[${stu_row}]/td[1]/input[@value="${id}"]</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:54:38.472420" elapsed="1.644006"/>
+</kw>
+<break>
+<status status="PASS" start="2026-03-02T01:54:40.116973" elapsed="0.000260"/>
+</break>
+<status status="PASS" start="2026-03-02T01:54:38.472187" elapsed="1.645230"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:54:38.472164" elapsed="1.645406"/>
+</if>
+<var name="${stu_row}">4</var>
+<status status="PASS" start="2026-03-02T01:54:37.167757" elapsed="2.949881"/>
+</iter>
+<var>${stu_row}</var>
+<value>1</value>
+<value>${stu_count}+1</value>
+<status status="PASS" start="2026-03-02T01:54:30.131285" elapsed="9.986524"/>
+</for>
+<var name="${id}">151</var>
+<status status="PASS" start="2026-03-02T01:54:29.801316" elapsed="10.316684"/>
+</iter>
+<var>${id}</var>
+<value>@{stuIds}</value>
+<status status="PASS" start="2026-03-02T01:54:29.800997" elapsed="10.317128"/>
+</for>
+<return>
+<value>@{stuIds}</value>
+<status status="PASS" start="2026-03-02T01:54:40.118399" elapsed="0.000230"/>
+</return>
+<msg time="2026-03-02T01:54:40.122069" level="INFO">@{stuIds} = [ 151 ]</msg>
+<var>@{stuIds}</var>
+<arg>${stuId_str}</arg>
+<status status="PASS" start="2026-03-02T01:54:29.799925" elapsed="10.322500"/>
+</kw>
+<kw name="Verify Assignment And Log Results" owner="assign_student_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:40.128442" level="INFO">Clicking button '//button[@id='confirmButton']'.</msg>
+<arg>${btn_confirm}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:54:40.124062" elapsed="1.606655"/>
+</kw>
+<kw name="Handle Alert" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:41.731451" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<arg>ACCEPT</arg>
+<doc>Handles the current alert and returns its message.</doc>
+<status status="PASS" start="2026-03-02T01:54:41.731140" elapsed="0.911491"/>
+</kw>
+<kw name="Reload Page" owner="SeleniumLibrary">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-03-02T01:54:42.643157" elapsed="2.071492"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-03-02T01:54:48.715337" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-03-02T01:54:44.714961" elapsed="4.000661"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:48.716370" level="INFO">Executing JavaScript:
+window.scrollTo(0, document.body.scrollHeight)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, document.body.scrollHeight)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-03-02T01:54:48.715822" elapsed="0.305799"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Should Contain" owner="SeleniumLibrary">
+<arg>${tableShould}</arg>
+<arg>@{stuIds}</arg>
+<doc>Verifies table contains text ``expected``.</doc>
+<status status="PASS" start="2026-03-02T01:54:49.022201" elapsed="5.852129"/>
+</kw>
+<msg time="2026-03-02T01:54:54.874570" level="INFO">${is_saved} = True</msg>
+<var>${is_saved}</var>
+<arg>Table Should Contain</arg>
+<arg>${tableShould}</arg>
+<arg>@{stuIds}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:54:49.021944" elapsed="5.852714"/>
+</kw>
+<if>
+<branch type="IF" condition="${is_saved}">
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>8</arg>
+<arg>Pass</arg>
+<doc>Writes value to the cell.</doc>
+<status status="PASS" start="2026-03-02T01:54:54.874988" elapsed="0.000244"/>
+</kw>
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>9</arg>
+<arg>Student ID ${stuId_str} assigned successfully.</arg>
+<doc>Writes value to the cell.</doc>
+<status status="PASS" start="2026-03-02T01:54:54.875384" elapsed="0.000300"/>
+</kw>
+<status status="PASS" start="2026-03-02T01:54:54.874792" elapsed="0.001014"/>
+</branch>
+<branch type="ELSE">
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>8</arg>
+<arg>Fail</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T01:54:54.876051" elapsed="0.000090"/>
+</kw>
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>9</arg>
+<arg>Student ID ${stuId_str} not found.</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T01:54:54.876284" elapsed="0.000101"/>
+</kw>
+<status status="NOT RUN" start="2026-03-02T01:54:54.875896" elapsed="0.000575"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:54:54.874770" elapsed="0.001778"/>
+</if>
+<arg>${row_idx}</arg>
+<arg>${stuId_str}</arg>
+<arg>@{stuIds}</arg>
+<status status="PASS" start="2026-03-02T01:54:40.122998" elapsed="14.753613"/>
+</kw>
+<kw name="Save Excel Document" owner="ExcelLibrary">
+<arg>${ExcelData}</arg>
+<doc>Saves the current document to disk.</doc>
+<status status="PASS" start="2026-03-02T01:54:54.876755" elapsed="0.024626"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-02T01:54:54.901932" elapsed="2.899696"/>
+</kw>
+<status status="PASS" start="2026-03-02T01:54:08.053801" elapsed="49.748009"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:54:08.053734" elapsed="49.748180"/>
+</if>
+<var name="${row_idx}">4</var>
+<status status="PASS" start="2026-03-02T01:54:08.047223" elapsed="49.754728"/>
+</iter>
+<iter>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:54:57.802660" level="INFO">${allow} = y</msg>
+<var>${allow}</var>
+<arg>${row_idx}</arg>
+<arg>1</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:54:57.802391" elapsed="0.000373"/>
+</kw>
+<if>
+<branch type="IF" condition="'${allow}' == 'y'">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:54:57.803450" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:8082/ProjectWeb/HomeOfficer'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWER}</arg>
+<arg>options=add_argument("--no-sandbox"); add_argument("--disable-dev-shm-usage"); add_experimental_option('detach', True)</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-02T01:54:57.803164" elapsed="2.845508"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-03-02T01:55:00.649165" elapsed="0.341488"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>0.3s</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-02T01:55:00.991212" elapsed="0.000318"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:55:00.991973" level="INFO">${email} = nuzaza2@gmail.com</msg>
+<var>${email}</var>
+<arg>${row_idx}</arg>
+<arg>3</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:55:00.991680" elapsed="0.000440"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:55:00.992572" level="INFO">${pass} = mju@03082001</msg>
+<var>${pass}</var>
+<arg>${row_idx}</arg>
+<arg>4</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:55:00.992323" elapsed="0.000372"/>
+</kw>
+<kw name="Login And Navigate To Add Student Page" owner="assign_student_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:00.993773" level="INFO">Typing text 'nuzaza2@gmail.com' into text field '//input[@id='email']'.</msg>
+<arg>${locEmail}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:55:00.993285" elapsed="0.993158"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:01.987601" level="INFO">Typing password into text field '//input[@id='password']'.</msg>
+<msg time="2026-03-02T01:55:02.636278" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${locPass}</arg>
+<arg>${pass}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:55:01.987112" elapsed="1.017713"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:03.005383" level="INFO">Clicking button '//button[contains(text(),'เข้าสู่ระบบ')]'.</msg>
+<arg>${locLoginBtn}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:55:03.005110" elapsed="2.168351"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:05.174365" level="INFO">Clicking element '//a[@href="ViewDetailDormOfficer?dormId=2"]'.</msg>
+<arg>${a_doom}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:55:05.173898" elapsed="1.278250"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:06.453505" level="INFO">Clicking button '//button[contains(text(),'เพิ่มข้อมูลนักศึกษาเข้าหอพัก')]'.</msg>
+<arg>${btn_AddStu}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:55:06.452888" elapsed="2.385705"/>
+</kw>
+<arg>${email}</arg>
+<arg>${pass}</arg>
+<status status="PASS" start="2026-03-02T01:55:00.992916" elapsed="7.846531"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:55:08.840089" level="INFO">${searchRoom} = 203</msg>
+<var>${searchRoom}</var>
+<arg>${row_idx}</arg>
+<arg>5</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:55:08.839776" elapsed="0.000424"/>
+</kw>
+<kw name="Select Room From Table" owner="assign_student_keywords">
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:09.164981" level="INFO">${room_count} = 116</msg>
+<var>${room_count}</var>
+<arg>${tableRoom}//tbody/tr</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:55:08.842164" elapsed="0.322974"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:11.783336" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-10.png"&gt;&lt;img src="selenium-screenshot-10.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:55:11.783750" level="FAIL">Table '//table[@class='table table-hover table-bordered']' row 1 did not contain text '203'.</msg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:55:09.165977" elapsed="2.621950">Table '//table[@class='table table-hover table-bordered']' row 1 did not contain text '203'.</status>
+</kw>
+<msg time="2026-03-02T01:55:11.788312" level="INFO">${found} = False</msg>
+<var>${found}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:55:09.165757" elapsed="2.622666"/>
+</kw>
+<if>
+<branch type="IF" condition="${found}">
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${tableRoom}//tbody/tr[${room_row}]/td[4]/form[1]/button[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:55:11.788912" elapsed="0.000097"/>
+</kw>
+<return>
+<value>${TRUE}</value>
+<status status="NOT RUN" start="2026-03-02T01:55:11.789122" elapsed="0.000075"/>
+</return>
+<status status="NOT RUN" start="2026-03-02T01:55:11.788636" elapsed="0.000652"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:55:11.788601" elapsed="0.000777"/>
+</if>
+<var name="${room_row}">1</var>
+<status status="PASS" start="2026-03-02T01:55:09.165591" elapsed="2.623816"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:13.753043" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-11.png"&gt;&lt;img src="selenium-screenshot-11.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:55:13.753423" level="FAIL">Table '//table[@class='table table-hover table-bordered']' row 2 did not contain text '203'.</msg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:55:11.790035" elapsed="1.964545">Table '//table[@class='table table-hover table-bordered']' row 2 did not contain text '203'.</status>
+</kw>
+<msg time="2026-03-02T01:55:13.754931" level="INFO">${found} = False</msg>
+<var>${found}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:55:11.789804" elapsed="1.965331"/>
+</kw>
+<if>
+<branch type="IF" condition="${found}">
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${tableRoom}//tbody/tr[${room_row}]/td[4]/form[1]/button[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:55:13.755782" elapsed="0.000182"/>
+</kw>
+<return>
+<value>${TRUE}</value>
+<status status="NOT RUN" start="2026-03-02T01:55:13.756171" elapsed="0.000107"/>
+</return>
+<status status="NOT RUN" start="2026-03-02T01:55:13.755388" elapsed="0.000985"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:55:13.755350" elapsed="0.001106"/>
+</if>
+<var name="${room_row}">2</var>
+<status status="PASS" start="2026-03-02T01:55:11.789645" elapsed="1.966841"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="PASS" start="2026-03-02T01:55:13.757115" elapsed="1.287142"/>
+</kw>
+<msg time="2026-03-02T01:55:15.044815" level="INFO">${found} = True</msg>
+<var>${found}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:55:13.756855" elapsed="1.288125"/>
+</kw>
+<if>
+<branch type="IF" condition="${found}">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:15.048138" level="INFO">Clicking button '//table[@class='table table-hover table-bordered']//tbody/tr[3]/td[4]/form[1]/button[1]'.</msg>
+<arg>${tableRoom}//tbody/tr[${room_row}]/td[4]/form[1]/button[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:55:15.045991" elapsed="2.601849"/>
+</kw>
+<return>
+<value>${TRUE}</value>
+<status status="PASS" start="2026-03-02T01:55:17.648113" elapsed="0.000140"/>
+</return>
+<status status="PASS" start="2026-03-02T01:55:15.045482" elapsed="2.602873"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:55:15.045381" elapsed="2.603069"/>
+</if>
+<var name="${room_row}">3</var>
+<status status="PASS" start="2026-03-02T01:55:13.756685" elapsed="3.891806"/>
+</iter>
+<var>${room_row}</var>
+<value>1</value>
+<value>${room_count}+1</value>
+<status status="PASS" start="2026-03-02T01:55:09.165273" elapsed="8.483398"/>
+</for>
+<return>
+<value>${FALSE}</value>
+<status status="NOT RUN" start="2026-03-02T01:55:17.649080" elapsed="0.000087"/>
+</return>
+<arg>${searchRoom}</arg>
+<status status="PASS" start="2026-03-02T01:55:08.841218" elapsed="8.808156"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:55:17.650017" level="INFO">${stuId_raw} = 145 146</msg>
+<var>${stuId_raw}</var>
+<arg>${row_idx}</arg>
+<arg>6</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:55:17.649642" elapsed="0.000552"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2026-03-02T01:55:17.650801" level="INFO">${stuId_str} = 145 146</msg>
+<var>${stuId_str}</var>
+<arg>${stuId_raw}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2026-03-02T01:55:17.650464" elapsed="0.000494"/>
+</kw>
+<kw name="Select Multiple Students By ID" owner="assign_student_keywords">
+<kw name="Split String" owner="String">
+<msg time="2026-03-02T01:55:17.652281" level="INFO">@{stuIds} = [ 145 | 146 ]</msg>
+<var>@{stuIds}</var>
+<arg>${stuId_str}</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<status status="PASS" start="2026-03-02T01:55:17.652010" elapsed="0.000409"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:17.966264" level="INFO">${stu_count} = 3</msg>
+<var>${stu_count}</var>
+<arg>${tableStu}//tbody/tr</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:55:17.653176" elapsed="0.313518"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:21.738594" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-12.png"&gt;&lt;img src="selenium-screenshot-12.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:55:21.739149" level="FAIL">Table '//table[@id='t1']' row 1 did not contain text '145'.</msg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:55:17.967995" elapsed="3.773737">Table '//table[@id='t1']' row 1 did not contain text '145'.</status>
+</kw>
+<msg time="2026-03-02T01:55:21.742113" level="INFO">${found_stu} = False</msg>
+<var>${found_stu}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:55:17.967656" elapsed="3.774631"/>
+</kw>
+<if>
+<branch type="IF" condition="${found_stu}">
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<arg>${tableStu}//tbody/tr[${stu_row}]/td[1]/input[@value="${id}"]</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:55:21.744603" elapsed="0.000157"/>
+</kw>
+<break>
+<status status="NOT RUN" start="2026-03-02T01:55:21.745140" elapsed="0.000135"/>
+</break>
+<status status="NOT RUN" start="2026-03-02T01:55:21.742780" elapsed="0.002609"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:55:21.742649" elapsed="0.002837"/>
+</if>
+<var name="${stu_row}">1</var>
+<status status="PASS" start="2026-03-02T01:55:17.967381" elapsed="3.778146"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="PASS" start="2026-03-02T01:55:21.746437" elapsed="1.232750"/>
+</kw>
+<msg time="2026-03-02T01:55:22.979583" level="INFO">${found_stu} = True</msg>
+<var>${found_stu}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:55:21.746079" elapsed="1.233692"/>
+</kw>
+<if>
+<branch type="IF" condition="${found_stu}">
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:22.980577" level="INFO">Selecting checkbox '//table[@id='t1']//tbody/tr[2]/td[1]/input[@value="145"]'.</msg>
+<arg>${tableStu}//tbody/tr[${stu_row}]/td[1]/input[@value="${id}"]</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:55:22.980271" elapsed="1.578840"/>
+</kw>
+<break>
+<status status="PASS" start="2026-03-02T01:55:24.559316" elapsed="0.000111"/>
+</break>
+<status status="PASS" start="2026-03-02T01:55:22.980024" elapsed="1.579497"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:55:22.979994" elapsed="1.579618"/>
+</if>
+<var name="${stu_row}">2</var>
+<status status="PASS" start="2026-03-02T01:55:21.745837" elapsed="2.813809"/>
+</iter>
+<var>${stu_row}</var>
+<value>1</value>
+<value>${stu_count}+1</value>
+<status status="PASS" start="2026-03-02T01:55:17.966942" elapsed="6.592804"/>
+</for>
+<var name="${id}">145</var>
+<status status="PASS" start="2026-03-02T01:55:17.652917" elapsed="6.906930"/>
+</iter>
+<iter>
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:24.866787" level="INFO">${stu_count} = 3</msg>
+<var>${stu_count}</var>
+<arg>${tableStu}//tbody/tr</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:55:24.560237" elapsed="0.306832"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:28.708336" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-13.png"&gt;&lt;img src="selenium-screenshot-13.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:55:28.708832" level="FAIL">Table '//table[@id='t1']' row 1 did not contain text '146'.</msg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:55:24.868890" elapsed="3.840940">Table '//table[@id='t1']' row 1 did not contain text '146'.</status>
+</kw>
+<msg time="2026-03-02T01:55:28.710100" level="INFO">${found_stu} = False</msg>
+<var>${found_stu}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:55:24.868450" elapsed="3.841787"/>
+</kw>
+<if>
+<branch type="IF" condition="${found_stu}">
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<arg>${tableStu}//tbody/tr[${stu_row}]/td[1]/input[@value="${id}"]</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:55:28.710997" elapsed="0.000159"/>
+</kw>
+<break>
+<status status="NOT RUN" start="2026-03-02T01:55:28.711397" elapsed="0.000149"/>
+</break>
+<status status="NOT RUN" start="2026-03-02T01:55:28.710447" elapsed="0.001233"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:55:28.710414" elapsed="0.001356"/>
+</if>
+<var name="${stu_row}">1</var>
+<status status="PASS" start="2026-03-02T01:55:24.868036" elapsed="3.843764"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:30.651529" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-14.png"&gt;&lt;img src="selenium-screenshot-14.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:55:30.652231" level="FAIL">Table '//table[@id='t1']' row 2 did not contain text '146'.</msg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:55:28.712379" elapsed="1.941275">Table '//table[@id='t1']' row 2 did not contain text '146'.</status>
+</kw>
+<msg time="2026-03-02T01:55:30.653943" level="INFO">${found_stu} = False</msg>
+<var>${found_stu}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:55:28.712166" elapsed="1.941878"/>
+</kw>
+<if>
+<branch type="IF" condition="${found_stu}">
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<arg>${tableStu}//tbody/tr[${stu_row}]/td[1]/input[@value="${id}"]</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:55:30.654571" elapsed="0.000126"/>
+</kw>
+<break>
+<status status="NOT RUN" start="2026-03-02T01:55:30.654840" elapsed="0.000071"/>
+</break>
+<status status="NOT RUN" start="2026-03-02T01:55:30.654231" elapsed="0.000760"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:55:30.654202" elapsed="0.000872"/>
+</if>
+<var name="${stu_row}">2</var>
+<status status="PASS" start="2026-03-02T01:55:28.712003" elapsed="1.943105"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="PASS" start="2026-03-02T01:55:30.655982" elapsed="1.237456"/>
+</kw>
+<msg time="2026-03-02T01:55:31.893808" level="INFO">${found_stu} = True</msg>
+<var>${found_stu}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:55:30.655521" elapsed="1.238431"/>
+</kw>
+<if>
+<branch type="IF" condition="${found_stu}">
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:31.900977" level="INFO">Selecting checkbox '//table[@id='t1']//tbody/tr[3]/td[1]/input[@value="146"]'.</msg>
+<arg>${tableStu}//tbody/tr[${stu_row}]/td[1]/input[@value="${id}"]</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:55:31.894655" elapsed="1.704264"/>
+</kw>
+<break>
+<status status="PASS" start="2026-03-02T01:55:33.599132" elapsed="0.000110"/>
+</break>
+<status status="PASS" start="2026-03-02T01:55:31.894303" elapsed="1.705031"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:55:31.894265" elapsed="1.705158"/>
+</if>
+<var name="${stu_row}">3</var>
+<status status="PASS" start="2026-03-02T01:55:30.655316" elapsed="2.944141"/>
+</iter>
+<var>${stu_row}</var>
+<value>1</value>
+<value>${stu_count}+1</value>
+<status status="PASS" start="2026-03-02T01:55:24.867328" elapsed="8.732225"/>
+</for>
+<var name="${id}">146</var>
+<status status="PASS" start="2026-03-02T01:55:24.560071" elapsed="9.039708"/>
+</iter>
+<var>${id}</var>
+<value>@{stuIds}</value>
+<status status="PASS" start="2026-03-02T01:55:17.652560" elapsed="15.947326"/>
+</for>
+<return>
+<value>@{stuIds}</value>
+<status status="PASS" start="2026-03-02T01:55:33.599997" elapsed="0.000103"/>
+</return>
+<msg time="2026-03-02T01:55:33.600331" level="INFO">@{stuIds} = [ 145 | 146 ]</msg>
+<var>@{stuIds}</var>
+<arg>${stuId_str}</arg>
+<status status="PASS" start="2026-03-02T01:55:17.651303" elapsed="15.949138"/>
+</kw>
+<kw name="Verify Assignment And Log Results" owner="assign_student_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:33.601401" level="INFO">Clicking button '//button[@id='confirmButton']'.</msg>
+<arg>${btn_confirm}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:55:33.601178" elapsed="1.582909"/>
+</kw>
+<kw name="Handle Alert" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:35.185720" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<arg>ACCEPT</arg>
+<doc>Handles the current alert and returns its message.</doc>
+<status status="PASS" start="2026-03-02T01:55:35.184964" elapsed="0.909117"/>
+</kw>
+<kw name="Reload Page" owner="SeleniumLibrary">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-03-02T01:55:36.094845" elapsed="2.283731"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-03-02T01:55:42.379155" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-03-02T01:55:38.378833" elapsed="4.000561"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:42.379991" level="INFO">Executing JavaScript:
+window.scrollTo(0, document.body.scrollHeight)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, document.body.scrollHeight)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-03-02T01:55:42.379594" elapsed="0.307660"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:55.049734" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-15.png"&gt;&lt;img src="selenium-screenshot-15.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:55:55.050363" level="FAIL">Invalid log level '146'.</msg>
+<arg>${tableShould}</arg>
+<arg>@{stuIds}</arg>
+<doc>Verifies table contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:55:42.688097" elapsed="12.420287">Invalid log level '146'.</status>
+</kw>
+<msg time="2026-03-02T01:55:55.108612" level="INFO">${is_saved} = False</msg>
+<var>${is_saved}</var>
+<arg>Table Should Contain</arg>
+<arg>${tableShould}</arg>
+<arg>@{stuIds}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:55:42.687723" elapsed="12.420982"/>
+</kw>
+<if>
+<branch type="IF" condition="${is_saved}">
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>8</arg>
+<arg>Pass</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T01:55:55.109080" elapsed="0.000134"/>
+</kw>
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>9</arg>
+<arg>Student ID ${stuId_str} assigned successfully.</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T01:55:55.109388" elapsed="0.000085"/>
+</kw>
+<status status="NOT RUN" start="2026-03-02T01:55:55.108844" elapsed="0.000720"/>
+</branch>
+<branch type="ELSE">
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>8</arg>
+<arg>Fail</arg>
+<doc>Writes value to the cell.</doc>
+<status status="PASS" start="2026-03-02T01:55:55.109788" elapsed="0.000253"/>
+</kw>
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>9</arg>
+<arg>Student ID ${stuId_str} not found.</arg>
+<doc>Writes value to the cell.</doc>
+<status status="PASS" start="2026-03-02T01:55:55.110208" elapsed="0.000351"/>
+</kw>
+<status status="PASS" start="2026-03-02T01:55:55.109648" elapsed="0.001025"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:55:55.108822" elapsed="0.001934"/>
+</if>
+<arg>${row_idx}</arg>
+<arg>${stuId_str}</arg>
+<arg>@{stuIds}</arg>
+<status status="PASS" start="2026-03-02T01:55:33.600763" elapsed="21.510052"/>
+</kw>
+<kw name="Save Excel Document" owner="ExcelLibrary">
+<arg>${ExcelData}</arg>
+<doc>Saves the current document to disk.</doc>
+<status status="PASS" start="2026-03-02T01:55:55.110972" elapsed="0.022928"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-02T01:55:55.134205" elapsed="2.721711"/>
+</kw>
+<status status="PASS" start="2026-03-02T01:54:57.802893" elapsed="60.054584"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:54:57.802874" elapsed="60.054963"/>
+</if>
+<var name="${row_idx}">5</var>
+<status status="PASS" start="2026-03-02T01:54:57.802211" elapsed="60.055705"/>
+</iter>
+<iter>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:55:57.859343" level="INFO">${allow} = y</msg>
+<var>${allow}</var>
+<arg>${row_idx}</arg>
+<arg>1</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:55:57.858764" elapsed="0.000844"/>
+</kw>
+<if>
+<branch type="IF" condition="'${allow}' == 'y'">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:55:57.862330" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:8082/ProjectWeb/HomeOfficer'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWER}</arg>
+<arg>options=add_argument("--no-sandbox"); add_argument("--disable-dev-shm-usage"); add_experimental_option('detach', True)</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-02T01:55:57.860498" elapsed="3.717723"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-03-02T01:56:01.578567" elapsed="0.334417"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>0.3s</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-02T01:56:01.913238" elapsed="0.000255"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:56:01.913881" level="INFO">${email} = nuzaza2@gmail.com</msg>
+<var>${email}</var>
+<arg>${row_idx}</arg>
+<arg>3</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:56:01.913644" elapsed="0.000336"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:56:01.914330" level="INFO">${pass} = mju@03082001</msg>
+<var>${pass}</var>
+<arg>${row_idx}</arg>
+<arg>4</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:56:01.914124" elapsed="0.000290"/>
+</kw>
+<kw name="Login And Navigate To Add Student Page" owner="assign_student_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:01.915125" level="INFO">Typing text 'nuzaza2@gmail.com' into text field '//input[@id='email']'.</msg>
+<arg>${locEmail}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:56:01.914907" elapsed="1.009288"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:02.924785" level="INFO">Typing password into text field '//input[@id='password']'.</msg>
+<msg time="2026-03-02T01:56:03.554780" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${locPass}</arg>
+<arg>${pass}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:56:02.924487" elapsed="0.971195"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:03.896203" level="INFO">Clicking button '//button[contains(text(),'เข้าสู่ระบบ')]'.</msg>
+<arg>${locLoginBtn}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:56:03.895947" elapsed="2.282729"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:06.179218" level="INFO">Clicking element '//a[@href="ViewDetailDormOfficer?dormId=2"]'.</msg>
+<arg>${a_doom}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:56:06.178977" elapsed="1.389573"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:07.569064" level="INFO">Clicking button '//button[contains(text(),'เพิ่มข้อมูลนักศึกษาเข้าหอพัก')]'.</msg>
+<arg>${btn_AddStu}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:56:07.568818" elapsed="1.980181"/>
+</kw>
+<arg>${email}</arg>
+<arg>${pass}</arg>
+<status status="PASS" start="2026-03-02T01:56:01.914598" elapsed="7.634694"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:56:09.549833" level="INFO">${searchRoom} = 207</msg>
+<var>${searchRoom}</var>
+<arg>${row_idx}</arg>
+<arg>5</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:56:09.549508" elapsed="0.000487"/>
+</kw>
+<kw name="Select Room From Table" owner="assign_student_keywords">
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:09.902079" level="INFO">${room_count} = 116</msg>
+<var>${room_count}</var>
+<arg>${tableRoom}//tbody/tr</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:56:09.550700" elapsed="0.351563"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:12.480628" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-16.png"&gt;&lt;img src="selenium-screenshot-16.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:56:12.481096" level="FAIL">Table '//table[@class='table table-hover table-bordered']' row 1 did not contain text '207'.</msg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:56:09.903110" elapsed="2.582741">Table '//table[@class='table table-hover table-bordered']' row 1 did not contain text '207'.</status>
+</kw>
+<msg time="2026-03-02T01:56:12.486607" level="INFO">${found} = False</msg>
+<var>${found}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:56:09.902893" elapsed="2.583928"/>
+</kw>
+<if>
+<branch type="IF" condition="${found}">
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${tableRoom}//tbody/tr[${room_row}]/td[4]/form[1]/button[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:56:12.490094" elapsed="0.000467"/>
+</kw>
+<return>
+<value>${TRUE}</value>
+<status status="NOT RUN" start="2026-03-02T01:56:12.490856" elapsed="0.000156"/>
+</return>
+<status status="NOT RUN" start="2026-03-02T01:56:12.487213" elapsed="0.003933"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:56:12.487110" elapsed="0.004139"/>
+</if>
+<var name="${room_row}">1</var>
+<status status="PASS" start="2026-03-02T01:56:09.902723" elapsed="2.588599"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:14.521470" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-17.png"&gt;&lt;img src="selenium-screenshot-17.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:56:14.521995" level="FAIL">Table '//table[@class='table table-hover table-bordered']' row 2 did not contain text '207'.</msg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:56:12.495250" elapsed="2.028375">Table '//table[@class='table table-hover table-bordered']' row 2 did not contain text '207'.</status>
+</kw>
+<msg time="2026-03-02T01:56:14.524102" level="INFO">${found} = False</msg>
+<var>${found}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:56:12.493211" elapsed="2.031065"/>
+</kw>
+<if>
+<branch type="IF" condition="${found}">
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${tableRoom}//tbody/tr[${room_row}]/td[4]/form[1]/button[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:56:14.525445" elapsed="0.001742"/>
+</kw>
+<return>
+<value>${TRUE}</value>
+<status status="NOT RUN" start="2026-03-02T01:56:14.528244" elapsed="0.000289"/>
+</return>
+<status status="NOT RUN" start="2026-03-02T01:56:14.524572" elapsed="0.004258"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:56:14.524478" elapsed="0.004580"/>
+</if>
+<var name="${room_row}">2</var>
+<status status="PASS" start="2026-03-02T01:56:12.491952" elapsed="2.037175"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:16.696711" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-18.png"&gt;&lt;img src="selenium-screenshot-18.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:56:16.697619" level="FAIL">Table '//table[@class='table table-hover table-bordered']' row 3 did not contain text '207'.</msg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:56:14.531175" elapsed="2.168180">Table '//table[@class='table table-hover table-bordered']' row 3 did not contain text '207'.</status>
+</kw>
+<msg time="2026-03-02T01:56:16.700987" level="INFO">${found} = False</msg>
+<var>${found}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:56:14.530053" elapsed="2.171185"/>
+</kw>
+<if>
+<branch type="IF" condition="${found}">
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${tableRoom}//tbody/tr[${room_row}]/td[4]/form[1]/button[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:56:16.701897" elapsed="0.000125"/>
+</kw>
+<return>
+<value>${TRUE}</value>
+<status status="NOT RUN" start="2026-03-02T01:56:16.702177" elapsed="0.000100"/>
+</return>
+<status status="NOT RUN" start="2026-03-02T01:56:16.701541" elapsed="0.000862"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:56:16.701496" elapsed="0.001026"/>
+</if>
+<var name="${room_row}">3</var>
+<status status="PASS" start="2026-03-02T01:56:14.529572" elapsed="2.172996"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:18.695882" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-19.png"&gt;&lt;img src="selenium-screenshot-19.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:56:18.696256" level="FAIL">Table '//table[@class='table table-hover table-bordered']' row 4 did not contain text '207'.</msg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:56:16.703630" elapsed="1.995375">Table '//table[@class='table table-hover table-bordered']' row 4 did not contain text '207'.</status>
+</kw>
+<msg time="2026-03-02T01:56:18.699433" level="INFO">${found} = False</msg>
+<var>${found}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:56:16.703117" elapsed="1.996411"/>
+</kw>
+<if>
+<branch type="IF" condition="${found}">
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${tableRoom}//tbody/tr[${room_row}]/td[4]/form[1]/button[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:56:18.700629" elapsed="0.000185"/>
+</kw>
+<return>
+<value>${TRUE}</value>
+<status status="NOT RUN" start="2026-03-02T01:56:18.701012" elapsed="0.000077"/>
+</return>
+<status status="NOT RUN" start="2026-03-02T01:56:18.700119" elapsed="0.001061"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:56:18.699982" elapsed="0.001279"/>
+</if>
+<var name="${room_row}">4</var>
+<status status="PASS" start="2026-03-02T01:56:16.702873" elapsed="1.998419"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:20.754314" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-20.png"&gt;&lt;img src="selenium-screenshot-20.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:56:20.754539" level="FAIL">Table '//table[@class='table table-hover table-bordered']' row 5 did not contain text '207'.</msg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:56:18.701874" elapsed="2.053768">Table '//table[@class='table table-hover table-bordered']' row 5 did not contain text '207'.</status>
+</kw>
+<msg time="2026-03-02T01:56:20.756246" level="INFO">${found} = False</msg>
+<var>${found}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:56:18.701652" elapsed="2.054749"/>
+</kw>
+<if>
+<branch type="IF" condition="${found}">
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${tableRoom}//tbody/tr[${room_row}]/td[4]/form[1]/button[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:56:20.757063" elapsed="0.000134"/>
+</kw>
+<return>
+<value>${TRUE}</value>
+<status status="NOT RUN" start="2026-03-02T01:56:20.757333" elapsed="0.000070"/>
+</return>
+<status status="NOT RUN" start="2026-03-02T01:56:20.756691" elapsed="0.000797"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:56:20.756649" elapsed="0.000964"/>
+</if>
+<var name="${room_row}">5</var>
+<status status="PASS" start="2026-03-02T01:56:18.701494" elapsed="2.056171"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:22.745257" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-21.png"&gt;&lt;img src="selenium-screenshot-21.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:56:22.745833" level="FAIL">Table '//table[@class='table table-hover table-bordered']' row 6 did not contain text '207'.</msg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:56:20.758284" elapsed="1.996572">Table '//table[@class='table table-hover table-bordered']' row 6 did not contain text '207'.</status>
+</kw>
+<msg time="2026-03-02T01:56:22.756170" level="INFO">${found} = False</msg>
+<var>${found}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:56:20.758073" elapsed="1.998422"/>
+</kw>
+<if>
+<branch type="IF" condition="${found}">
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${tableRoom}//tbody/tr[${room_row}]/td[4]/form[1]/button[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:56:22.771034" elapsed="0.000269"/>
+</kw>
+<return>
+<value>${TRUE}</value>
+<status status="NOT RUN" start="2026-03-02T01:56:22.771615" elapsed="0.000249"/>
+</return>
+<status status="NOT RUN" start="2026-03-02T01:56:22.757108" elapsed="0.015001"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:56:22.757029" elapsed="0.015275"/>
+</if>
+<var name="${room_row}">6</var>
+<status status="PASS" start="2026-03-02T01:56:20.757911" elapsed="2.014458"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="PASS" start="2026-03-02T01:56:22.776424" elapsed="1.274205"/>
+</kw>
+<msg time="2026-03-02T01:56:24.050862" level="INFO">${found} = True</msg>
+<var>${found}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:56:22.775661" elapsed="1.275287"/>
+</kw>
+<if>
+<branch type="IF" condition="${found}">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:24.051547" level="INFO">Clicking button '//table[@class='table table-hover table-bordered']//tbody/tr[7]/td[4]/form[1]/button[1]'.</msg>
+<arg>${tableRoom}//tbody/tr[${room_row}]/td[4]/form[1]/button[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:56:24.051302" elapsed="2.899672"/>
+</kw>
+<return>
+<value>${TRUE}</value>
+<status status="PASS" start="2026-03-02T01:56:26.951180" elapsed="0.000396"/>
+</return>
+<status status="PASS" start="2026-03-02T01:56:24.051090" elapsed="2.900641"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:56:24.051066" elapsed="2.900761"/>
+</if>
+<var name="${room_row}">7</var>
+<status status="PASS" start="2026-03-02T01:56:22.774288" elapsed="4.177576"/>
+</iter>
+<var>${room_row}</var>
+<value>1</value>
+<value>${room_count}+1</value>
+<status status="PASS" start="2026-03-02T01:56:09.902400" elapsed="17.049561"/>
+</for>
+<return>
+<value>${FALSE}</value>
+<status status="NOT RUN" start="2026-03-02T01:56:26.952080" elapsed="0.000075"/>
+</return>
+<arg>${searchRoom}</arg>
+<status status="PASS" start="2026-03-02T01:56:09.550299" elapsed="17.402029"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:56:26.952837" level="INFO">${stuId_raw} = 145 146</msg>
+<var>${stuId_raw}</var>
+<arg>${row_idx}</arg>
+<arg>6</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:56:26.952521" elapsed="0.000422"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2026-03-02T01:56:26.954566" level="INFO">${stuId_str} = 145 146</msg>
+<var>${stuId_str}</var>
+<arg>${stuId_raw}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2026-03-02T01:56:26.953433" elapsed="0.001840"/>
+</kw>
+<kw name="Select Multiple Students By ID" owner="assign_student_keywords">
+<kw name="Split String" owner="String">
+<msg time="2026-03-02T01:56:26.957471" level="INFO">@{stuIds} = [ 145 | 146 ]</msg>
+<var>@{stuIds}</var>
+<arg>${stuId_str}</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<status status="PASS" start="2026-03-02T01:56:26.957210" elapsed="0.000380"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:27.268498" level="INFO">${stu_count} = 3</msg>
+<var>${stu_count}</var>
+<arg>${tableStu}//tbody/tr</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:56:26.958105" elapsed="0.310571"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:30.453937" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-22.png"&gt;&lt;img src="selenium-screenshot-22.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:56:30.454515" level="FAIL">Table '//table[@id='t1']' row 1 did not contain text '145'.</msg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:56:27.269661" elapsed="3.188344">Table '//table[@id='t1']' row 1 did not contain text '145'.</status>
+</kw>
+<msg time="2026-03-02T01:56:30.458525" level="INFO">${found_stu} = False</msg>
+<var>${found_stu}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:56:27.269383" elapsed="3.189471"/>
+</kw>
+<if>
+<branch type="IF" condition="${found_stu}">
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<arg>${tableStu}//tbody/tr[${stu_row}]/td[1]/input[@value="${id}"]</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:56:30.460015" elapsed="0.000799"/>
+</kw>
+<break>
+<status status="NOT RUN" start="2026-03-02T01:56:30.461830" elapsed="0.000244"/>
+</break>
+<status status="NOT RUN" start="2026-03-02T01:56:30.459322" elapsed="0.003000"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:56:30.459250" elapsed="0.003255"/>
+</if>
+<var name="${stu_row}">1</var>
+<status status="PASS" start="2026-03-02T01:56:27.269157" elapsed="3.193415"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="PASS" start="2026-03-02T01:56:30.463286" elapsed="1.265150"/>
+</kw>
+<msg time="2026-03-02T01:56:31.728712" level="INFO">${found_stu} = True</msg>
+<var>${found_stu}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:56:30.463028" elapsed="1.265777"/>
+</kw>
+<if>
+<branch type="IF" condition="${found_stu}">
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:31.729495" level="INFO">Selecting checkbox '//table[@id='t1']//tbody/tr[2]/td[1]/input[@value="145"]'.</msg>
+<arg>${tableStu}//tbody/tr[${stu_row}]/td[1]/input[@value="${id}"]</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:56:31.729181" elapsed="1.592501"/>
+</kw>
+<break>
+<status status="PASS" start="2026-03-02T01:56:33.321874" elapsed="0.000106"/>
+</break>
+<status status="PASS" start="2026-03-02T01:56:31.728950" elapsed="1.593121"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:56:31.728927" elapsed="1.593234"/>
+</if>
+<var name="${stu_row}">2</var>
+<status status="PASS" start="2026-03-02T01:56:30.462827" elapsed="2.859367"/>
+</iter>
+<var>${stu_row}</var>
+<value>1</value>
+<value>${stu_count}+1</value>
+<status status="PASS" start="2026-03-02T01:56:27.268816" elapsed="6.053471"/>
+</for>
+<var name="${id}">145</var>
+<status status="PASS" start="2026-03-02T01:56:26.957951" elapsed="6.364431"/>
+</iter>
+<iter>
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:33.629797" level="INFO">${stu_count} = 3</msg>
+<var>${stu_count}</var>
+<arg>${tableStu}//tbody/tr</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:56:33.322749" elapsed="0.307276"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:36.830670" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-23.png"&gt;&lt;img src="selenium-screenshot-23.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:56:36.831033" level="FAIL">Table '//table[@id='t1']' row 1 did not contain text '146'.</msg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:56:33.632872" elapsed="3.199739">Table '//table[@id='t1']' row 1 did not contain text '146'.</status>
+</kw>
+<msg time="2026-03-02T01:56:36.833121" level="INFO">${found_stu} = False</msg>
+<var>${found_stu}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:56:33.632442" elapsed="3.200966"/>
+</kw>
+<if>
+<branch type="IF" condition="${found_stu}">
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<arg>${tableStu}//tbody/tr[${stu_row}]/td[1]/input[@value="${id}"]</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:56:36.834044" elapsed="0.000137"/>
+</kw>
+<break>
+<status status="NOT RUN" start="2026-03-02T01:56:36.834322" elapsed="0.000075"/>
+</break>
+<status status="NOT RUN" start="2026-03-02T01:56:36.833718" elapsed="0.000774"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:56:36.833685" elapsed="0.000891"/>
+</if>
+<var name="${stu_row}">1</var>
+<status status="PASS" start="2026-03-02T01:56:33.632130" elapsed="3.202477"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:38.784684" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-24.png"&gt;&lt;img src="selenium-screenshot-24.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:56:38.785020" level="FAIL">Table '//table[@id='t1']' row 2 did not contain text '146'.</msg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:56:36.835271" elapsed="1.950954">Table '//table[@id='t1']' row 2 did not contain text '146'.</status>
+</kw>
+<msg time="2026-03-02T01:56:38.786591" level="INFO">${found_stu} = False</msg>
+<var>${found_stu}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:56:36.835033" elapsed="1.951704"/>
+</kw>
+<if>
+<branch type="IF" condition="${found_stu}">
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<arg>${tableStu}//tbody/tr[${stu_row}]/td[1]/input[@value="${id}"]</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-02T01:56:38.787697" elapsed="0.000136"/>
+</kw>
+<break>
+<status status="NOT RUN" start="2026-03-02T01:56:38.787975" elapsed="0.000099"/>
+</break>
+<status status="NOT RUN" start="2026-03-02T01:56:38.787301" elapsed="0.000870"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:56:38.787237" elapsed="0.001019"/>
+</if>
+<var name="${stu_row}">2</var>
+<status status="PASS" start="2026-03-02T01:56:36.834847" elapsed="1.953441"/>
+</iter>
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="PASS" start="2026-03-02T01:56:38.788957" elapsed="1.263720"/>
+</kw>
+<msg time="2026-03-02T01:56:40.053396" level="INFO">${found_stu} = True</msg>
+<var>${found_stu}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:56:38.788721" elapsed="1.267992"/>
+</kw>
+<if>
+<branch type="IF" condition="${found_stu}">
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:40.067108" level="INFO">Selecting checkbox '//table[@id='t1']//tbody/tr[3]/td[1]/input[@value="146"]'.</msg>
+<arg>${tableStu}//tbody/tr[${stu_row}]/td[1]/input[@value="${id}"]</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:56:40.060005" elapsed="1.621505"/>
+</kw>
+<break>
+<status status="PASS" start="2026-03-02T01:56:41.681723" elapsed="0.000112"/>
+</break>
+<status status="PASS" start="2026-03-02T01:56:40.057091" elapsed="1.624842"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:56:40.057035" elapsed="1.624986"/>
+</if>
+<var name="${stu_row}">3</var>
+<status status="PASS" start="2026-03-02T01:56:38.788553" elapsed="2.893502"/>
+</iter>
+<var>${stu_row}</var>
+<value>1</value>
+<value>${stu_count}+1</value>
+<status status="PASS" start="2026-03-02T01:56:33.631456" elapsed="8.050699"/>
+</for>
+<var name="${id}">146</var>
+<status status="PASS" start="2026-03-02T01:56:33.322595" elapsed="8.359665"/>
+</iter>
+<var>${id}</var>
+<value>@{stuIds}</value>
+<status status="PASS" start="2026-03-02T01:56:26.957707" elapsed="14.724639"/>
+</for>
+<return>
+<value>@{stuIds}</value>
+<status status="PASS" start="2026-03-02T01:56:41.682486" elapsed="0.000085"/>
+</return>
+<msg time="2026-03-02T01:56:41.682778" level="INFO">@{stuIds} = [ 145 | 146 ]</msg>
+<var>@{stuIds}</var>
+<arg>${stuId_str}</arg>
+<status status="PASS" start="2026-03-02T01:56:26.956413" elapsed="14.726470"/>
+</kw>
+<kw name="Verify Assignment And Log Results" owner="assign_student_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:41.684906" level="INFO">Clicking button '//button[@id='confirmButton']'.</msg>
+<arg>${btn_confirm}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:56:41.684590" elapsed="1.583300"/>
+</kw>
+<kw name="Handle Alert" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:43.270009" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<arg>ACCEPT</arg>
+<doc>Handles the current alert and returns its message.</doc>
+<status status="PASS" start="2026-03-02T01:56:43.269565" elapsed="0.907048"/>
+</kw>
+<kw name="Reload Page" owner="SeleniumLibrary">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-03-02T01:56:44.176963" elapsed="2.092433"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-03-02T01:56:50.270529" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-03-02T01:56:46.269820" elapsed="4.000937"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:50.271353" level="INFO">Executing JavaScript:
+window.scrollTo(0, document.body.scrollHeight)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, document.body.scrollHeight)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-03-02T01:56:50.270964" elapsed="0.305384"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Should Contain" owner="SeleniumLibrary">
+<arg>${tableShould}</arg>
+<arg>@{stuIds}</arg>
+<doc>Verifies table contains text ``expected``.</doc>
+<status status="PASS" start="2026-03-02T01:56:50.576867" elapsed="5.882838"/>
+</kw>
+<msg time="2026-03-02T01:56:56.459927" level="INFO">${is_saved} = True</msg>
+<var>${is_saved}</var>
+<arg>Table Should Contain</arg>
+<arg>${tableShould}</arg>
+<arg>@{stuIds}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:56:50.576627" elapsed="5.883380"/>
+</kw>
+<if>
+<branch type="IF" condition="${is_saved}">
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>8</arg>
+<arg>Pass</arg>
+<doc>Writes value to the cell.</doc>
+<status status="PASS" start="2026-03-02T01:56:56.460350" elapsed="0.000229"/>
+</kw>
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>9</arg>
+<arg>Student ID ${stuId_str} assigned successfully.</arg>
+<doc>Writes value to the cell.</doc>
+<status status="PASS" start="2026-03-02T01:56:56.460732" elapsed="0.000229"/>
+</kw>
+<status status="PASS" start="2026-03-02T01:56:56.460144" elapsed="0.000911"/>
+</branch>
+<branch type="ELSE">
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>8</arg>
+<arg>Fail</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T01:56:56.461259" elapsed="0.000078"/>
+</kw>
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>9</arg>
+<arg>Student ID ${stuId_str} not found.</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T01:56:56.461474" elapsed="0.000078"/>
+</kw>
+<status status="NOT RUN" start="2026-03-02T01:56:56.461135" elapsed="0.000499"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:56:56.460120" elapsed="0.001584"/>
+</if>
+<arg>${row_idx}</arg>
+<arg>${stuId_str}</arg>
+<arg>@{stuIds}</arg>
+<status status="PASS" start="2026-03-02T01:56:41.683326" elapsed="14.778433"/>
+</kw>
+<kw name="Save Excel Document" owner="ExcelLibrary">
+<arg>${ExcelData}</arg>
+<doc>Saves the current document to disk.</doc>
+<status status="PASS" start="2026-03-02T01:56:56.461901" elapsed="0.023607"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-02T01:56:56.487054" elapsed="2.733183"/>
+</kw>
+<status status="PASS" start="2026-03-02T01:55:57.859827" elapsed="61.360690"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:55:57.859804" elapsed="61.360817"/>
+</if>
+<var name="${row_idx}">6</var>
+<status status="PASS" start="2026-03-02T01:55:57.858434" elapsed="61.362222"/>
+</iter>
+<iter>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:56:59.221361" level="INFO">${allow} = y</msg>
+<var>${allow}</var>
+<arg>${row_idx}</arg>
+<arg>1</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:56:59.221097" elapsed="0.000368"/>
+</kw>
+<if>
+<branch type="IF" condition="'${allow}' == 'y'">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:56:59.222080" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:8082/ProjectWeb/HomeOfficer'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWER}</arg>
+<arg>options=add_argument("--no-sandbox"); add_argument("--disable-dev-shm-usage"); add_experimental_option('detach', True)</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-02T01:56:59.221846" elapsed="2.664882"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-03-02T01:57:01.887588" elapsed="0.331235"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>0.3s</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-02T01:57:02.219122" elapsed="0.000294"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:57:02.220002" level="INFO">${email} = nuzaza2@gmail.com</msg>
+<var>${email}</var>
+<arg>${row_idx}</arg>
+<arg>3</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:57:02.219589" elapsed="0.000588"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:57:02.221155" level="INFO">${pass} = mju@03082001</msg>
+<var>${pass}</var>
+<arg>${row_idx}</arg>
+<arg>4</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:57:02.220486" elapsed="0.001038"/>
+</kw>
+<kw name="Login And Navigate To Add Student Page" owner="assign_student_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:57:02.222516" level="INFO">Typing text 'nuzaza2@gmail.com' into text field '//input[@id='email']'.</msg>
+<arg>${locEmail}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:57:02.222238" elapsed="1.025412"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:57:03.248272" level="INFO">Typing password into text field '//input[@id='password']'.</msg>
+<msg time="2026-03-02T01:57:03.872155" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${locPass}</arg>
+<arg>${pass}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:57:03.247990" elapsed="0.972365"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:57:04.220839" level="INFO">Clicking button '//button[contains(text(),'เข้าสู่ระบบ')]'.</msg>
+<arg>${locLoginBtn}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:57:04.220603" elapsed="2.201207"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:57:06.422754" level="INFO">Clicking element '//a[@href="ViewDetailDormOfficer?dormId=2"]'.</msg>
+<arg>${a_doom}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:57:06.422294" elapsed="1.260022"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:57:07.683904" level="INFO">Clicking button '//button[contains(text(),'เพิ่มข้อมูลนักศึกษาเข้าหอพัก')]'.</msg>
+<arg>${btn_AddStu}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:57:07.683272" elapsed="2.075436"/>
+</kw>
+<arg>${email}</arg>
+<arg>${pass}</arg>
+<status status="PASS" start="2026-03-02T01:57:02.221869" elapsed="7.537075"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:57:09.759434" level="INFO">${searchRoom} = 201</msg>
+<var>${searchRoom}</var>
+<arg>${row_idx}</arg>
+<arg>5</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:57:09.759138" elapsed="0.000406"/>
+</kw>
+<kw name="Select Room From Table" owner="assign_student_keywords">
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:57:10.077380" level="INFO">${room_count} = 116</msg>
+<var>${room_count}</var>
+<arg>${tableRoom}//tbody/tr</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:57:09.760155" elapsed="0.317389"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="PASS" start="2026-03-02T01:57:10.078368" elapsed="1.877870"/>
+</kw>
+<msg time="2026-03-02T01:57:11.956536" level="INFO">${found} = True</msg>
+<var>${found}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableRoom}</arg>
+<arg>${room_row}</arg>
+<arg>${searchRoom}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:57:10.078156" elapsed="1.878474"/>
+</kw>
+<if>
+<branch type="IF" condition="${found}">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:57:11.957218" level="INFO">Clicking button '//table[@class='table table-hover table-bordered']//tbody/tr[1]/td[4]/form[1]/button[1]'.</msg>
+<arg>${tableRoom}//tbody/tr[${room_row}]/td[4]/form[1]/button[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:57:11.956981" elapsed="2.377325"/>
+</kw>
+<return>
+<value>${TRUE}</value>
+<status status="PASS" start="2026-03-02T01:57:14.334510" elapsed="0.000118"/>
+</return>
+<status status="PASS" start="2026-03-02T01:57:11.956778" elapsed="2.377946"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:57:11.956753" elapsed="2.378060"/>
+</if>
+<var name="${room_row}">1</var>
+<status status="PASS" start="2026-03-02T01:57:10.077987" elapsed="4.256888"/>
+</iter>
+<var>${room_row}</var>
+<value>1</value>
+<value>${room_count}+1</value>
+<status status="PASS" start="2026-03-02T01:57:10.077680" elapsed="4.257312"/>
+</for>
+<return>
+<value>${FALSE}</value>
+<status status="NOT RUN" start="2026-03-02T01:57:14.335100" elapsed="0.000068"/>
+</return>
+<arg>${searchRoom}</arg>
+<status status="PASS" start="2026-03-02T01:57:09.759809" elapsed="4.575518"/>
+</kw>
+<kw name="Read Excel Cell" owner="ExcelLibrary">
+<msg time="2026-03-02T01:57:14.337649" level="INFO">${stuId_raw} = 144</msg>
+<var>${stuId_raw}</var>
+<arg>${row_idx}</arg>
+<arg>6</arg>
+<doc>Returns content of a cell.</doc>
+<status status="PASS" start="2026-03-02T01:57:14.335747" elapsed="0.002234"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2026-03-02T01:57:14.338571" level="INFO">${stuId_str} = 144</msg>
+<var>${stuId_str}</var>
+<arg>${stuId_raw}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2026-03-02T01:57:14.338272" elapsed="0.000404"/>
+</kw>
+<kw name="Select Multiple Students By ID" owner="assign_student_keywords">
+<kw name="Split String" owner="String">
+<msg time="2026-03-02T01:57:14.339710" level="INFO">@{stuIds} = [ 144 ]</msg>
+<var>@{stuIds}</var>
+<arg>${stuId_str}</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<status status="PASS" start="2026-03-02T01:57:14.339442" elapsed="0.000400"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:57:14.656750" level="INFO">${stu_count} = 1</msg>
+<var>${stu_count}</var>
+<arg>${tableStu}//tbody/tr</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:57:14.340369" elapsed="0.316612"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Row Should Contain" owner="SeleniumLibrary">
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Verifies that table row contains text ``expected``.</doc>
+<status status="PASS" start="2026-03-02T01:57:14.657882" elapsed="1.863598"/>
+</kw>
+<msg time="2026-03-02T01:57:16.521900" level="INFO">${found_stu} = True</msg>
+<var>${found_stu}</var>
+<arg>Table Row Should Contain</arg>
+<arg>${tableStu}</arg>
+<arg>${stu_row}</arg>
+<arg>${id}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:57:14.657668" elapsed="1.864539"/>
+</kw>
+<if>
+<branch type="IF" condition="${found_stu}">
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:57:16.522998" level="INFO">Selecting checkbox '//table[@id='t1']//tbody/tr[1]/td[1]/input[@value="144"]'.</msg>
+<arg>${tableStu}//tbody/tr[${stu_row}]/td[1]/input[@value="${id}"]</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:57:16.522653" elapsed="1.576231"/>
+</kw>
+<break>
+<status status="PASS" start="2026-03-02T01:57:18.099084" elapsed="0.000113"/>
+</break>
+<status status="PASS" start="2026-03-02T01:57:16.522379" elapsed="1.576914"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:57:16.522352" elapsed="1.577030"/>
+</if>
+<var name="${stu_row}">1</var>
+<status status="PASS" start="2026-03-02T01:57:14.657497" elapsed="3.441922"/>
+</iter>
+<var>${stu_row}</var>
+<value>1</value>
+<value>${stu_count}+1</value>
+<status status="PASS" start="2026-03-02T01:57:14.657170" elapsed="3.442348"/>
+</for>
+<var name="${id}">144</var>
+<status status="PASS" start="2026-03-02T01:57:14.340207" elapsed="3.759410"/>
+</iter>
+<var>${id}</var>
+<value>@{stuIds}</value>
+<status status="PASS" start="2026-03-02T01:57:14.339958" elapsed="3.759743"/>
+</for>
+<return>
+<value>@{stuIds}</value>
+<status status="PASS" start="2026-03-02T01:57:18.099807" elapsed="0.000083"/>
+</return>
+<msg time="2026-03-02T01:57:18.100088" level="INFO">@{stuIds} = [ 144 ]</msg>
+<var>@{stuIds}</var>
+<arg>${stuId_str}</arg>
+<status status="PASS" start="2026-03-02T01:57:14.339015" elapsed="3.761172"/>
+</kw>
+<kw name="Verify Assignment And Log Results" owner="assign_student_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:57:18.101010" level="INFO">Clicking button '//button[@id='confirmButton']'.</msg>
+<arg>${btn_confirm}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-02T01:57:18.100805" elapsed="1.562359"/>
+</kw>
+<kw name="Handle Alert" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:57:19.663634" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<arg>ACCEPT</arg>
+<doc>Handles the current alert and returns its message.</doc>
+<status status="PASS" start="2026-03-02T01:57:19.663433" elapsed="0.906772"/>
+</kw>
+<kw name="Reload Page" owner="SeleniumLibrary">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-03-02T01:57:20.571178" elapsed="1.534490"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-03-02T01:57:26.106737" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-03-02T01:57:22.105934" elapsed="4.001031"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:57:26.107532" level="INFO">Executing JavaScript:
+window.scrollTo(0, document.body.scrollHeight)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, document.body.scrollHeight)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-03-02T01:57:26.107161" elapsed="0.305472"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Table Should Contain" owner="SeleniumLibrary">
+<msg time="2026-03-02T01:57:56.382038" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-25.png"&gt;&lt;img src="selenium-screenshot-25.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-02T01:57:56.383358" level="FAIL">Table '//table[@id='t2']' did not contain text '144'.</msg>
+<arg>${tableShould}</arg>
+<arg>@{stuIds}</arg>
+<doc>Verifies table contains text ``expected``.</doc>
+<status status="FAIL" start="2026-03-02T01:57:26.413385" elapsed="29.973449">Table '//table[@id='t2']' did not contain text '144'.</status>
+</kw>
+<msg time="2026-03-02T01:57:56.387707" level="INFO">${is_saved} = False</msg>
+<var>${is_saved}</var>
+<arg>Table Should Contain</arg>
+<arg>${tableShould}</arg>
+<arg>@{stuIds}</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-02T01:57:26.413026" elapsed="29.974933"/>
+</kw>
+<if>
+<branch type="IF" condition="${is_saved}">
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>8</arg>
+<arg>Pass</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T01:57:56.388726" elapsed="0.000234"/>
+</kw>
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>9</arg>
+<arg>Student ID ${stuId_str} assigned successfully.</arg>
+<doc>Writes value to the cell.</doc>
+<status status="NOT RUN" start="2026-03-02T01:57:56.389272" elapsed="0.000167"/>
+</kw>
+<status status="NOT RUN" start="2026-03-02T01:57:56.388282" elapsed="0.001317"/>
+</branch>
+<branch type="ELSE">
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>8</arg>
+<arg>Fail</arg>
+<doc>Writes value to the cell.</doc>
+<status status="PASS" start="2026-03-02T01:57:56.391518" elapsed="0.000382"/>
+</kw>
+<kw name="Write Excel Cell" owner="ExcelLibrary">
+<arg>${row_idx}</arg>
+<arg>9</arg>
+<arg>Student ID ${stuId_str} not found.</arg>
+<doc>Writes value to the cell.</doc>
+<status status="PASS" start="2026-03-02T01:57:56.392174" elapsed="0.000338"/>
+</kw>
+<status status="PASS" start="2026-03-02T01:57:56.391209" elapsed="0.001454"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:57:56.388240" elapsed="0.004514"/>
+</if>
+<arg>${row_idx}</arg>
+<arg>${stuId_str}</arg>
+<arg>@{stuIds}</arg>
+<status status="PASS" start="2026-03-02T01:57:18.100442" elapsed="38.292388"/>
+</kw>
+<kw name="Save Excel Document" owner="ExcelLibrary">
+<arg>${ExcelData}</arg>
+<doc>Saves the current document to disk.</doc>
+<status status="PASS" start="2026-03-02T01:57:56.393007" elapsed="0.046126"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-02T01:57:56.441764" elapsed="2.730489"/>
+</kw>
+<status status="PASS" start="2026-03-02T01:56:59.221602" elapsed="59.951531"/>
+</branch>
+<status status="PASS" start="2026-03-02T01:56:59.221582" elapsed="59.951705"/>
+</if>
+<var name="${row_idx}">7</var>
+<status status="PASS" start="2026-03-02T01:56:59.220910" elapsed="59.952423"/>
+</iter>
+<var>${row_idx}</var>
+<value>4</value>
+<value>${row_limit}+1</value>
+<status status="PASS" start="2026-03-02T01:54:08.046307" elapsed="231.127151"/>
+</for>
+<kw name="Close All Excel Documents" owner="ExcelLibrary">
+<doc>Closes all opened documents.</doc>
+<status status="PASS" start="2026-03-02T01:57:59.174213" elapsed="0.000398"/>
+</kw>
+<status status="PASS" start="2026-03-02T01:54:08.004808" elapsed="231.170312"/>
+</test>
+<status status="PASS" start="2026-03-02T01:54:07.270212" elapsed="231.906490"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="1" fail="0" skip="0" id="s1" name="Assign Student Tests">Assign Student Tests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
